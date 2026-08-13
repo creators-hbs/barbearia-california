@@ -1,0 +1,3233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Design System — SKY</title>
+
+  <meta
+    name="description"
+    content="Design System visual inspirado na linguagem premium, editorial e sofisticada da SKY."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+
+    /* ==========================================================
+       SKY DESIGN SYSTEM
+       ========================================================== */
+
+    :root {
+
+      /* COLORS */
+
+      --sky-black: #050505;
+      --sky-black-soft: #0B0B0B;
+      --sky-black-elevated: #111111;
+
+      --sky-graphite-950: #151515;
+      --sky-graphite-900: #1A1A1A;
+      --sky-graphite-800: #252525;
+      --sky-graphite-700: #343434;
+      --sky-graphite-600: #555555;
+      --sky-graphite-500: #777777;
+      --sky-graphite-400: #999999;
+      --sky-graphite-300: #B8B8B8;
+      --sky-graphite-200: #D4D4D4;
+      --sky-graphite-100: #EAEAEA;
+
+      --sky-white: #FFFFFF;
+      --sky-off-white: #F6F4EF;
+
+      --sky-gold: #B89A62;
+      --sky-gold-light: #D0B77C;
+      --sky-gold-dark: #887043;
+
+      /* SEMANTIC COLORS */
+
+      --color-background: var(--sky-black);
+      --color-background-soft: var(--sky-black-soft);
+
+      --color-surface: var(--sky-black-elevated);
+      --color-surface-hover: var(--sky-graphite-950);
+
+      --color-text-primary: var(--sky-white);
+      --color-text-secondary: var(--sky-graphite-300);
+      --color-text-muted: var(--sky-graphite-500);
+
+      --color-border: rgba(255, 255, 255, 0.12);
+      --color-border-hover: rgba(255, 255, 255, 0.25);
+
+      --color-accent: var(--sky-gold);
+      --color-accent-hover: var(--sky-gold-light);
+      --color-accent-pressed: var(--sky-gold-dark);
+
+      --color-success: #4EA76B;
+      --color-warning: #D6A84E;
+      --color-error: #D85B5B;
+
+      /* TYPOGRAPHY */
+
+      --font-display:
+        "Cormorant Garamond",
+        "Times New Roman",
+        serif;
+
+      --font-body:
+        "Montserrat",
+        Arial,
+        sans-serif;
+
+      --font-size-xs: 0.75rem;
+      --font-size-sm: 0.875rem;
+      --font-size-md: 1rem;
+      --font-size-lg: 1.125rem;
+      --font-size-xl: 1.375rem;
+
+      --font-size-h4: clamp(1.25rem, 2vw, 1.625rem);
+      --font-size-h3: clamp(1.75rem, 3vw, 2.5rem);
+      --font-size-h2: clamp(2.25rem, 5vw, 4rem);
+      --font-size-h1: clamp(3rem, 8vw, 7.5rem);
+
+      --line-height-tight: 0.95;
+      --line-height-heading: 1.05;
+      --line-height-body: 1.65;
+
+      --letter-spacing-tight: -0.03em;
+      --letter-spacing-normal: 0;
+      --letter-spacing-wide: 0.12em;
+      --letter-spacing-caps: 0.18em;
+
+      /* SPACING */
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --space-24: 6rem;
+      --space-32: 8rem;
+
+      /* LAYOUT */
+
+      --container-sm: 768px;
+      --container-md: 1024px;
+      --container-lg: 1280px;
+      --container-xl: 1440px;
+
+      --page-gutter: clamp(20px, 4vw, 64px);
+
+      --section-spacing:
+        clamp(72px, 10vw, 140px);
+
+      /* BORDER RADIUS */
+
+      --radius-xs: 2px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 20px;
+      --radius-pill: 999px;
+
+      /* SHADOWS */
+
+      --shadow-sm:
+        0 8px 30px rgba(0, 0, 0, 0.22);
+
+      --shadow-md:
+        0 18px 60px rgba(0, 0, 0, 0.35);
+
+      --shadow-lg:
+        0 30px 100px rgba(0, 0, 0, 0.5);
+
+      /* MOTION */
+
+      --ease-standard:
+        cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      --ease-out:
+        cubic-bezier(0.16, 1, 0.3, 1);
+
+      --duration-fast: 160ms;
+      --duration-normal: 280ms;
+      --duration-slow: 600ms;
+    }
+
+
+    /* ==========================================================
+       RESET
+       ========================================================== */
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--color-background);
+    }
+
+    body {
+      margin: 0;
+
+      background:
+        var(--color-background);
+
+      color:
+        var(--color-text-primary);
+
+      font-family:
+        var(--font-body);
+
+      font-size:
+        var(--font-size-md);
+
+      line-height:
+        var(--line-height-body);
+
+      -webkit-font-smoothing:
+        antialiased;
+
+      text-rendering:
+        optimizeLegibility;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+    }
+
+
+    /* ==========================================================
+       ACCESSIBILITY
+       ========================================================== */
+
+    :focus-visible {
+      outline:
+        2px solid var(--color-accent);
+
+      outline-offset:
+        4px;
+    }
+
+
+    /* ==========================================================
+       UTILITIES
+       ========================================================== */
+
+    .sky-container {
+      width:
+        min(
+          calc(100% - (var(--page-gutter) * 2)),
+          var(--container-lg)
+        );
+
+      margin-inline:
+        auto;
+    }
+
+    .sky-container--wide {
+      width:
+        min(
+          calc(100% - (var(--page-gutter) * 2)),
+          var(--container-xl)
+        );
+
+      margin-inline:
+        auto;
+    }
+
+    .sky-section {
+      position:
+        relative;
+
+      padding-block:
+        var(--section-spacing);
+
+      border-bottom:
+        1px solid var(--color-border);
+    }
+
+    .sky-section--soft {
+      background:
+        var(--color-background-soft);
+    }
+
+    .sky-section--surface {
+      background:
+        var(--color-surface);
+    }
+
+
+    /* ==========================================================
+       TYPOGRAPHY
+       ========================================================== */
+
+    .sky-display {
+      margin:
+        0;
+
+      font-family:
+        var(--font-display);
+
+      font-size:
+        var(--font-size-h1);
+
+      font-weight:
+        500;
+
+      line-height:
+        var(--line-height-tight);
+
+      letter-spacing:
+        var(--letter-spacing-tight);
+    }
+
+    .sky-h2 {
+      margin:
+        0;
+
+      font-family:
+        var(--font-display);
+
+      font-size:
+        var(--font-size-h2);
+
+      font-weight:
+        500;
+
+      line-height:
+        var(--line-height-heading);
+
+      letter-spacing:
+        var(--letter-spacing-tight);
+    }
+
+    .sky-h3 {
+      margin:
+        0;
+
+      font-family:
+        var(--font-display);
+
+      font-size:
+        var(--font-size-h3);
+
+      font-weight:
+        500;
+
+      line-height:
+        var(--line-height-heading);
+    }
+
+    .sky-h4 {
+      margin:
+        0;
+
+      font-family:
+        var(--font-display);
+
+      font-size:
+        var(--font-size-h4);
+
+      font-weight:
+        500;
+    }
+
+    .sky-body {
+      color:
+        var(--color-text-secondary);
+
+      font-size:
+        var(--font-size-md);
+
+      line-height:
+        var(--line-height-body);
+    }
+
+    .sky-body-muted {
+      color:
+        var(--color-text-muted);
+
+      font-size:
+        var(--font-size-sm);
+
+      line-height:
+        var(--line-height-body);
+    }
+
+    .sky-eyebrow {
+      color:
+        var(--color-accent);
+
+      font-size:
+        var(--font-size-xs);
+
+      font-weight:
+        600;
+
+      letter-spacing:
+        var(--letter-spacing-caps);
+
+      text-transform:
+        uppercase;
+    }
+
+
+    /* ==========================================================
+       DOCUMENTATION HEADER
+       ========================================================== */
+
+    .docs-header {
+      position:
+        sticky;
+
+      z-index:
+        100;
+
+      top:
+        0;
+
+      border-bottom:
+        1px solid var(--color-border);
+
+      background:
+        rgba(5, 5, 5, 0.92);
+
+      backdrop-filter:
+        blur(18px);
+    }
+
+    .docs-header__inner {
+      min-height:
+        72px;
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      justify-content:
+        space-between;
+
+      gap:
+        var(--space-8);
+    }
+
+    .docs-logo {
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      gap:
+        var(--space-4);
+    }
+
+    .docs-logo__symbol {
+      width:
+        38px;
+
+      height:
+        38px;
+
+      display:
+        grid;
+
+      place-items:
+        center;
+
+      background:
+        var(--sky-white);
+
+      color:
+        var(--sky-black);
+
+      font-family:
+        var(--font-display);
+
+      font-weight:
+        700;
+
+      font-size:
+        20px;
+    }
+
+    .docs-logo__text {
+      font-size:
+        var(--font-size-xs);
+
+      font-weight:
+        600;
+
+      letter-spacing:
+        var(--letter-spacing-caps);
+
+      text-transform:
+        uppercase;
+    }
+
+    .docs-nav {
+      display:
+        flex;
+
+      gap:
+        var(--space-6);
+
+      font-size:
+        var(--font-size-xs);
+
+      font-weight:
+        600;
+
+      letter-spacing:
+        0.08em;
+
+      text-transform:
+        uppercase;
+    }
+
+    .docs-nav a {
+      color:
+        var(--color-text-muted);
+
+      transition:
+        color var(--duration-fast);
+    }
+
+    .docs-nav a:hover {
+      color:
+        var(--color-text-primary);
+    }
+
+
+    /* ==========================================================
+       DOCUMENTATION HERO
+       ========================================================== */
+
+    .docs-hero {
+      position:
+        relative;
+
+      min-height:
+        78vh;
+
+      display:
+        flex;
+
+      align-items:
+        flex-end;
+
+      overflow:
+        hidden;
+
+      padding-block:
+        clamp(100px, 14vw, 180px) 72px;
+
+      border-bottom:
+        1px solid var(--color-border);
+    }
+
+    .docs-hero::before {
+      content:
+        "";
+
+      position:
+        absolute;
+
+      inset:
+        0;
+
+      pointer-events:
+        none;
+
+      background:
+        radial-gradient(
+          circle at 75% 30%,
+          rgba(184, 154, 98, 0.13),
+          transparent 32%
+        );
+    }
+
+    .docs-hero__grid {
+      position:
+        relative;
+
+      width:
+        100%;
+
+      display:
+        grid;
+
+      grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(280px, 0.5fr);
+
+      gap:
+        var(--space-12);
+
+      align-items:
+        end;
+    }
+
+    .docs-hero__title {
+      max-width:
+        950px;
+    }
+
+    .docs-hero__description {
+      max-width:
+        460px;
+
+      margin:
+        var(--space-8) 0 0;
+    }
+
+    .docs-version {
+      display:
+        flex;
+
+      justify-content:
+        flex-end;
+
+      align-items:
+        flex-end;
+
+      min-height:
+        100%;
+    }
+
+    .docs-version__box {
+      width:
+        100%;
+
+      padding:
+        var(--space-6);
+
+      border:
+        1px solid var(--color-border);
+
+      color:
+        var(--color-text-muted);
+
+      font-size:
+        var(--font-size-sm);
+    }
+
+    .docs-version__box strong {
+      display:
+        block;
+
+      margin-bottom:
+        var(--space-2);
+
+      color:
+        var(--color-text-primary);
+
+      font-weight:
+        500;
+    }
+
+
+    /* ==========================================================
+       SECTION HEADERS
+       ========================================================== */
+
+    .section-header {
+      max-width:
+        800px;
+
+      margin-bottom:
+        clamp(48px, 7vw, 80px);
+    }
+
+    .section-header .sky-h2 {
+      margin-top:
+        var(--space-3);
+    }
+
+    .section-header .sky-body {
+      max-width:
+        660px;
+
+      margin:
+        var(--space-6) 0 0;
+    }
+
+
+    /* ==========================================================
+       COLORS
+       ========================================================== */
+
+    .color-grid {
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+      gap:
+        var(--space-4);
+    }
+
+    .color-card {
+      overflow:
+        hidden;
+
+      border:
+        1px solid var(--color-border);
+
+      background:
+        var(--color-surface);
+    }
+
+    .color-card__sample {
+      height:
+        140px;
+    }
+
+    .color-card__content {
+      display:
+        grid;
+
+      gap:
+        var(--space-1);
+
+      padding:
+        var(--space-4);
+    }
+
+    .color-card__name {
+      color:
+        var(--color-text-primary);
+
+      font-size:
+        var(--font-size-sm);
+
+      font-weight:
+        500;
+    }
+
+    .color-card__hex {
+      color:
+        var(--color-text-muted);
+
+      font-family:
+        monospace;
+
+      font-size:
+        var(--font-size-xs);
+    }
+
+
+    /* ==========================================================
+       TYPE SPECIMENS
+       ========================================================== */
+
+    .type-specimen {
+      display:
+        grid;
+
+      grid-template-columns:
+        180px 1fr;
+
+      gap:
+        var(--space-12);
+
+      padding:
+        var(--space-8) 0;
+
+      border-top:
+        1px solid var(--color-border);
+
+      align-items:
+        start;
+    }
+
+    .type-specimen:last-child {
+      border-bottom:
+        1px solid var(--color-border);
+    }
+
+    .type-specimen__meta {
+      color:
+        var(--color-text-muted);
+
+      font-family:
+        monospace;
+
+      font-size:
+        var(--font-size-xs);
+
+      line-height:
+        1.8;
+    }
+
+
+    /* ==========================================================
+       BUTTONS
+       ========================================================== */
+
+    .button-row {
+      display:
+        flex;
+
+      flex-wrap:
+        wrap;
+
+      align-items:
+        center;
+
+      gap:
+        var(--space-4);
+    }
+
+    .sky-button {
+      display:
+        inline-flex;
+
+      min-height:
+        52px;
+
+      align-items:
+        center;
+
+      justify-content:
+        center;
+
+      gap:
+        var(--space-3);
+
+      padding:
+        0 var(--space-8);
+
+      border:
+        1px solid transparent;
+
+      border-radius:
+        var(--radius-xs);
+
+      cursor:
+        pointer;
+
+      font-size:
+        var(--font-size-xs);
+
+      font-weight:
+        600;
+
+      letter-spacing:
+        0.14em;
+
+      text-transform:
+        uppercase;
+
+      transition:
+        background var(--duration-normal) var(--ease-standard),
+        color var(--duration-normal) var(--ease-standard),
+        border-color var(--duration-normal) var(--ease-standard),
+        transform var(--duration-normal) var(--ease-standard);
+    }
+
+    .sky-button:hover {
+      transform:
+        translateY(-2px);
+    }
+
+    .sky-button:active {
+      transform:
+        translateY(0);
+    }
+
+    .sky-button:disabled {
+      cursor:
+        not-allowed;
+
+      opacity:
+        0.35;
+
+      transform:
+        none;
+    }
+
+    .sky-button--primary {
+      background:
+        var(--color-text-primary);
+
+      color:
+        var(--sky-black);
+    }
+
+    .sky-button--primary:hover {
+      background:
+        var(--color-accent);
+    }
+
+    .sky-button--accent {
+      background:
+        var(--color-accent);
+
+      color:
+        var(--sky-black);
+    }
+
+    .sky-button--accent:hover {
+      background:
+        var(--color-accent-hover);
+    }
+
+    .sky-button--outline {
+      border-color:
+        var(--color-border);
+
+      background:
+        transparent;
+
+      color:
+        var(--color-text-primary);
+    }
+
+    .sky-button--outline:hover {
+      border-color:
+        var(--color-text-primary);
+
+      background:
+        var(--color-text-primary);
+
+      color:
+        var(--sky-black);
+    }
+
+
+    /* ==========================================================
+       COMPONENT GRID
+       ========================================================== */
+
+    .sky-grid {
+      display:
+        grid;
+
+      gap:
+        var(--space-6);
+    }
+
+    .sky-grid--2 {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+
+    .sky-grid--3 {
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    }
+
+    .sky-grid--4 {
+      grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    }
+
+
+    /* ==========================================================
+       CARDS
+       ========================================================== */
+
+    .sky-card {
+      position:
+        relative;
+
+      overflow:
+        hidden;
+
+      border:
+        1px solid var(--color-border);
+
+      background:
+        var(--color-surface);
+
+      transition:
+        transform var(--duration-normal) var(--ease-standard),
+        border-color var(--duration-normal) var(--ease-standard),
+        background var(--duration-normal) var(--ease-standard);
+    }
+
+    .sky-card:hover {
+      border-color:
+        var(--color-border-hover);
+
+      background:
+        var(--color-surface-hover);
+
+      transform:
+        translateY(-4px);
+    }
+
+    .demo-card {
+      min-height:
+        240px;
+
+      padding:
+        var(--space-8);
+
+      display:
+        flex;
+
+      flex-direction:
+        column;
+
+      justify-content:
+        space-between;
+    }
+
+    .demo-card__number {
+      color:
+        var(--color-accent);
+
+      font-family:
+        var(--font-display);
+
+      font-size:
+        3rem;
+    }
+
+
+    /* ==========================================================
+       SERVICES
+       ========================================================== */
+
+    .sky-service {
+      display:
+        grid;
+
+      grid-template-columns:
+        1fr auto;
+
+      gap:
+        var(--space-6);
+
+      padding:
+        var(--space-8) 0;
+
+      border-bottom:
+        1px solid var(--color-border);
+    }
+
+    .sky-service:first-child {
+      border-top:
+        1px solid var(--color-border);
+    }
+
+    .sky-service__name {
+      margin:
+        0 0 var(--space-2);
+
+      font-family:
+        var(--font-display);
+
+      font-size:
+        clamp(1.5rem, 3vw, 2.25rem);
+
+      font-weight:
+        500;
+    }
+
+    .sky-service__description {
+      max-width:
+        620px;
+
+      margin:
+        0;
+
+      color:
+        var(--color-text-muted);
+
+      font-size:
+        var(--font-size-sm);
+    }
+
+    .sky-service__price {
+      color:
+        var(--color-text-primary);
+
+      font-size:
+        var(--font-size-lg);
+
+      font-weight:
+        500;
+
+      white-space:
+        nowrap;
+    }
+
+
+    /* ==========================================================
+       PROFESSIONALS
+       ========================================================== */
+
+    .sky-professional {
+      position:
+        relative;
+
+      overflow:
+        hidden;
+
+      background:
+        var(--sky-graphite-950);
+    }
+
+    .sky-professional__media {
+      position:
+        relative;
+
+      aspect-ratio:
+        4 / 5;
+
+      overflow:
+        hidden;
+
+      background:
+        linear-gradient(
+          145deg,
+          #2b2b2b,
+          #0b0b0b
+        );
+    }
+
+    .sky-professional__image {
+      width:
+        100%;
+
+      height:
+        100%;
+
+      object-fit:
+        cover;
+
+      filter:
+        saturate(0.82);
+
+      transition:
+        transform var(--duration-slow) var(--ease-out),
+        filter var(--duration-normal) var(--ease-standard);
+    }
+
+    .sky-professional:hover
+    .sky-professional__image {
+      transform:
+        scale(1.045);
+
+      filter:
+        saturate(1);
+    }
+
+    .sky-professional__media::after {
+      content:
+        "";
+
+      position:
+        absolute;
+
+      inset:
+        0;
+
+      pointer-events:
+        none;
+
+      background:
+        linear-gradient(
+          180deg,
+          transparent 45%,
+          rgba(0, 0, 0, 0.85) 100%
+        );
+    }
+
+    .sky-professional__content {
+      padding:
+        var(--space-6);
+    }
+
+    .sky-professional__name {
+      margin:
+        0;
+
+      font-family:
+        var(--font-display);
+
+      font-size:
+        2rem;
+
+      font-weight:
+        500;
+    }
+
+
+    /* ==========================================================
+       PLACEHOLDER PORTRAIT
+       ========================================================== */
+
+    .portrait-placeholder {
+      position:
+        absolute;
+
+      inset:
+        0;
+
+      display:
+        grid;
+
+      place-items:
+        center;
+
+      background:
+        linear-gradient(
+          135deg,
+          #262626,
+          #111111 55%,
+          #060606
+        );
+
+      color:
+        rgba(255,255,255,0.14);
+
+      font-family:
+        var(--font-display);
+
+      font-size:
+        7rem;
+
+      font-weight:
+        600;
+    }
+
+
+    /* ==========================================================
+       REVIEWS
+       ========================================================== */
+
+    .sky-review {
+      height:
+        100%;
+
+      padding:
+        var(--space-8);
+
+      border:
+        1px solid var(--color-border);
+
+      background:
+        var(--color-surface);
+    }
+
+    .sky-review__stars {
+      margin-bottom:
+        var(--space-6);
+
+      color:
+        var(--color-accent);
+
+      letter-spacing:
+        0.15em;
+    }
+
+    .sky-review__quote {
+      margin:
+        0;
+
+      color:
+        var(--color-text-secondary);
+
+      font-family:
+        var(--font-display);
+
+      font-size:
+        clamp(1.25rem, 2vw, 1.75rem);
+
+      line-height:
+        1.4;
+    }
+
+    .sky-review__author {
+      margin-top:
+        var(--space-8);
+
+      font-size:
+        var(--font-size-xs);
+
+      font-weight:
+        600;
+
+      letter-spacing:
+        var(--letter-spacing-wide);
+
+      text-transform:
+        uppercase;
+    }
+
+
+    /* ==========================================================
+       FORM
+       ========================================================== */
+
+    .form-demo {
+      max-width:
+        720px;
+
+      padding:
+        clamp(24px, 5vw, 48px);
+
+      border:
+        1px solid var(--color-border);
+
+      background:
+        var(--color-surface);
+    }
+
+    .form-grid {
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap:
+        var(--space-6);
+    }
+
+    .sky-field {
+      display:
+        grid;
+
+      gap:
+        var(--space-2);
+    }
+
+    .sky-field--full {
+      grid-column:
+        1 / -1;
+    }
+
+    .sky-label {
+      color:
+        var(--color-text-secondary);
+
+      font-size:
+        var(--font-size-xs);
+
+      font-weight:
+        600;
+
+      letter-spacing:
+        0.1em;
+
+      text-transform:
+        uppercase;
+    }
+
+    .sky-input,
+    .sky-select,
+    .sky-textarea {
+      width:
+        100%;
+
+      border:
+        1px solid var(--color-border);
+
+      border-radius:
+        var(--radius-xs);
+
+      outline:
+        none;
+
+      background:
+        var(--color-background-soft);
+
+      color:
+        var(--color-text-primary);
+
+      transition:
+        border-color var(--duration-fast),
+        box-shadow var(--duration-fast);
+    }
+
+    .sky-input,
+    .sky-select {
+      height:
+        54px;
+
+      padding:
+        0 var(--space-4);
+    }
+
+    .sky-textarea {
+      min-height:
+        140px;
+
+      padding:
+        var(--space-4);
+
+      resize:
+        vertical;
+    }
+
+    .sky-input::placeholder,
+    .sky-textarea::placeholder {
+      color:
+        var(--color-text-muted);
+    }
+
+    .sky-input:focus,
+    .sky-select:focus,
+    .sky-textarea:focus {
+      border-color:
+        var(--color-accent);
+
+      box-shadow:
+        0 0 0 3px rgba(184, 154, 98, 0.12);
+    }
+
+
+    /* ==========================================================
+       STATES
+       ========================================================== */
+
+    .state-grid {
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      gap:
+        var(--space-6);
+    }
+
+    .sky-empty-state {
+      min-height:
+        180px;
+
+      display:
+        grid;
+
+      place-items:
+        center;
+
+      padding:
+        var(--space-8);
+
+      border:
+        1px dashed var(--color-border);
+
+      color:
+        var(--color-text-muted);
+
+      text-align:
+        center;
+    }
+
+    .sky-error-state {
+      min-height:
+        180px;
+
+      padding:
+        var(--space-6);
+
+      border-left:
+        3px solid var(--color-error);
+
+      background:
+        rgba(216, 91, 91, 0.08);
+
+      color:
+        #F0B4B4;
+    }
+
+    .sky-success-state {
+      min-height:
+        180px;
+
+      padding:
+        var(--space-6);
+
+      border-left:
+        3px solid var(--color-success);
+
+      background:
+        rgba(78, 167, 107, 0.08);
+
+      color:
+        #A9D8B7;
+    }
+
+
+    /* ==========================================================
+       LOADING
+       ========================================================== */
+
+    .skeleton-demo {
+      display:
+        grid;
+
+      gap:
+        var(--space-4);
+
+      padding:
+        var(--space-6);
+
+      border:
+        1px solid var(--color-border);
+    }
+
+    .sky-skeleton {
+      overflow:
+        hidden;
+
+      position:
+        relative;
+
+      background:
+        var(--sky-graphite-900);
+    }
+
+    .sky-skeleton::after {
+      content:
+        "";
+
+      position:
+        absolute;
+
+      inset:
+        0;
+
+      transform:
+        translateX(-100%);
+
+      background:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.05),
+          transparent
+        );
+
+      animation:
+        sky-shimmer 1.5s infinite;
+    }
+
+    .skeleton-demo__title {
+      width:
+        48%;
+
+      height:
+        24px;
+    }
+
+    .skeleton-demo__text {
+      width:
+        100%;
+
+      height:
+        12px;
+    }
+
+    .skeleton-demo__text--short {
+      width:
+        70%;
+    }
+
+    @keyframes sky-shimmer {
+
+      100% {
+        transform:
+          translateX(100%);
+      }
+
+    }
+
+
+    /* ==========================================================
+       SPACING SCALE
+       ========================================================== */
+
+    .spacing-list {
+      display:
+        grid;
+
+      gap:
+        var(--space-5);
+    }
+
+    .spacing-item {
+      display:
+        grid;
+
+      grid-template-columns:
+        90px 1fr 100px;
+
+      gap:
+        var(--space-6);
+
+      align-items:
+        center;
+    }
+
+    .spacing-item__name,
+    .spacing-item__value {
+      color:
+        var(--color-text-muted);
+
+      font-family:
+        monospace;
+
+      font-size:
+        var(--font-size-xs);
+    }
+
+    .spacing-item__value {
+      text-align:
+        right;
+    }
+
+    .spacing-item__line {
+      height:
+        8px;
+
+      background:
+        var(--color-accent);
+    }
+
+
+    /* ==========================================================
+       RADIUS
+       ========================================================== */
+
+    .radius-grid {
+      display:
+        grid;
+
+      grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+      gap:
+        var(--space-4);
+    }
+
+    .radius-card {
+      min-height:
+        150px;
+
+      display:
+        flex;
+
+      flex-direction:
+        column;
+
+      justify-content:
+        space-between;
+
+      padding:
+        var(--space-5);
+
+      border:
+        1px solid var(--color-border);
+
+      background:
+        var(--color-surface);
+    }
+
+    .radius-card__shape {
+      width:
+        64px;
+
+      height:
+        64px;
+
+      background:
+        var(--color-accent);
+    }
+
+    .radius-card span {
+      color:
+        var(--color-text-muted);
+
+      font-family:
+        monospace;
+
+      font-size:
+        var(--font-size-xs);
+    }
+
+
+    /* ==========================================================
+       FOOTER
+       ========================================================== */
+
+    .docs-footer {
+      padding:
+        var(--space-16) 0;
+
+      background:
+        var(--sky-black);
+
+      color:
+        var(--color-text-muted);
+    }
+
+    .docs-footer__inner {
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      align-items:
+        flex-end;
+
+      gap:
+        var(--space-8);
+    }
+
+    .docs-footer__title {
+      margin:
+        0;
+
+      color:
+        var(--color-text-primary);
+
+      font-family:
+        var(--font-display);
+
+      font-size:
+        2rem;
+
+      font-weight:
+        500;
+    }
+
+    .docs-footer__meta {
+      font-size:
+        var(--font-size-xs);
+
+      letter-spacing:
+        0.08em;
+
+      text-transform:
+        uppercase;
+    }
+
+
+    /* ==========================================================
+       RESPONSIVE
+       ========================================================== */
+
+    @media (max-width: 1024px) {
+
+      .color-grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+      }
+
+      .sky-grid--4,
+      .sky-grid--3 {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+      }
+
+      .radius-grid {
+        grid-template-columns:
+          repeat(3, minmax(0, 1fr));
+      }
+
+      .state-grid {
+        grid-template-columns:
+          1fr;
+      }
+
+      .docs-hero__grid {
+        grid-template-columns:
+          1fr;
+      }
+
+      .docs-version {
+        justify-content:
+          flex-start;
+      }
+
+      .docs-version__box {
+        max-width:
+          420px;
+      }
+
+    }
+
+
+    @media (max-width: 767px) {
+
+      :root {
+        --section-spacing:
+          72px;
+      }
+
+      .docs-nav {
+        display:
+          none;
+      }
+
+      .color-grid,
+      .sky-grid--2,
+      .sky-grid--3,
+      .sky-grid--4,
+      .form-grid {
+        grid-template-columns:
+          1fr;
+      }
+
+      .sky-service {
+        grid-template-columns:
+          1fr;
+
+        gap:
+          var(--space-3);
+      }
+
+      .sky-button {
+        width:
+          100%;
+      }
+
+      .type-specimen {
+        grid-template-columns:
+          1fr;
+
+        gap:
+          var(--space-5);
+      }
+
+      .radius-grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+      }
+
+      .spacing-item {
+        grid-template-columns:
+          70px 1fr;
+      }
+
+      .spacing-item__value {
+        display:
+          none;
+      }
+
+      .docs-footer__inner {
+        align-items:
+          flex-start;
+
+        flex-direction:
+          column;
+      }
+
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior:
+          auto !important;
+
+        animation-duration:
+          0.01ms !important;
+
+        animation-iteration-count:
+          1 !important;
+
+        transition-duration:
+          0.01ms !important;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================
+       HEADER
+       ======================================================== -->
+
+  <header class="docs-header">
+
+    <div class="sky-container--wide docs-header__inner">
+
+      <a href="#top" class="docs-logo">
+
+        <span class="docs-logo__symbol">
+          S
+        </span>
+
+        <span class="docs-logo__text">
+          SKY Design System
+        </span>
+
+      </a>
+
+      <nav class="docs-nav">
+
+        <a href="#colors">
+          Cores
+        </a>
+
+        <a href="#typography">
+          Tipografia
+        </a>
+
+        <a href="#buttons">
+          Botões
+        </a>
+
+        <a href="#components">
+          Componentes
+        </a>
+
+        <a href="#forms">
+          Formulários
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+
+  <main id="top">
+
+
+    <!-- ======================================================
+         HERO
+         ====================================================== -->
+
+    <section class="docs-hero">
+
+      <div class="sky-container--wide">
+
+        <div class="docs-hero__grid">
+
+          <div>
+
+            <div class="sky-eyebrow">
+              Visual Foundation / v1.0
+            </div>
+
+            <h1 class="sky-display docs-hero__title">
+              Design System
+              <br />
+              SKY.
+            </h1>
+
+            <p class="sky-body docs-hero__description">
+              Sistema visual code-first construído para interfaces
+              premium, masculinas, editoriais, sofisticadas e
+              orientadas por fotografia.
+            </p>
+
+          </div>
+
+          <div class="docs-version">
+
+            <div class="docs-version__box">
+
+              <strong>
+                Visual Language
+              </strong>
+
+              Premium · Editorial · Dark · Minimal · Architectural
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         COLORS
+         ====================================================== -->
+
+    <section
+      id="colors"
+      class="sky-section"
+    >
+
+      <div class="sky-container">
+
+        <header class="section-header">
+
+          <div class="sky-eyebrow">
+            01 / Foundation
+          </div>
+
+          <h2 class="sky-h2">
+            Cores
+          </h2>
+
+          <p class="sky-body">
+            Uma fundação predominantemente monocromática,
+            complementada por um dourado quente e discreto.
+          </p>
+
+        </header>
+
+
+        <div class="color-grid">
+
+          <article class="color-card">
+
+            <div
+              class="color-card__sample"
+              style="background:#050505"
+            ></div>
+
+            <div class="color-card__content">
+
+              <span class="color-card__name">
+                Sky Black
+              </span>
+
+              <span class="color-card__hex">
+                #050505
+              </span>
+
+            </div>
+
+          </article>
+
+
+          <article class="color-card">
+
+            <div
+              class="color-card__sample"
+              style="background:#111111"
+            ></div>
+
+            <div class="color-card__content">
+
+              <span class="color-card__name">
+                Elevated
+              </span>
+
+              <span class="color-card__hex">
+                #111111
+              </span>
+
+            </div>
+
+          </article>
+
+
+          <article class="color-card">
+
+            <div
+              class="color-card__sample"
+              style="background:#B8B8B8"
+            ></div>
+
+            <div class="color-card__content">
+
+              <span class="color-card__name">
+                Graphite 300
+              </span>
+
+              <span class="color-card__hex">
+                #B8B8B8
+              </span>
+
+            </div>
+
+          </article>
+
+
+          <article class="color-card">
+
+            <div
+              class="color-card__sample"
+              style="background:#FFFFFF"
+            ></div>
+
+            <div class="color-card__content">
+
+              <span class="color-card__name">
+                White
+              </span>
+
+              <span class="color-card__hex">
+                #FFFFFF
+              </span>
+
+            </div>
+
+          </article>
+
+
+          <article class="color-card">
+
+            <div
+              class="color-card__sample"
+              style="background:#B89A62"
+            ></div>
+
+            <div class="color-card__content">
+
+              <span class="color-card__name">
+                Gold
+              </span>
+
+              <span class="color-card__hex">
+                #B89A62
+              </span>
+
+            </div>
+
+          </article>
+
+
+          <article class="color-card">
+
+            <div
+              class="color-card__sample"
+              style="background:#D0B77C"
+            ></div>
+
+            <div class="color-card__content">
+
+              <span class="color-card__name">
+                Gold Light
+              </span>
+
+              <span class="color-card__hex">
+                #D0B77C
+              </span>
+
+            </div>
+
+          </article>
+
+
+          <article class="color-card">
+
+            <div
+              class="color-card__sample"
+              style="background:#4EA76B"
+            ></div>
+
+            <div class="color-card__content">
+
+              <span class="color-card__name">
+                Success
+              </span>
+
+              <span class="color-card__hex">
+                #4EA76B
+              </span>
+
+            </div>
+
+          </article>
+
+
+          <article class="color-card">
+
+            <div
+              class="color-card__sample"
+              style="background:#D85B5B"
+            ></div>
+
+            <div class="color-card__content">
+
+              <span class="color-card__name">
+                Error
+              </span>
+
+              <span class="color-card__hex">
+                #D85B5B
+              </span>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         TYPOGRAPHY
+         ====================================================== -->
+
+    <section
+      id="typography"
+      class="sky-section sky-section--soft"
+    >
+
+      <div class="sky-container">
+
+        <header class="section-header">
+
+          <div class="sky-eyebrow">
+            02 / Typography
+          </div>
+
+          <h2 class="sky-h2">
+            Tipografia
+          </h2>
+
+          <p class="sky-body">
+            Cormorant Garamond para comunicação editorial
+            e Montserrat para interface, leitura e elementos
+            funcionais.
+          </p>
+
+        </header>
+
+
+        <div class="type-specimen">
+
+          <div class="type-specimen__meta">
+            Display
+            <br />
+            Cormorant
+            <br />
+            500
+          </div>
+
+          <div class="sky-display">
+            Elegância
+            <br />
+            atemporal.
+          </div>
+
+        </div>
+
+
+        <div class="type-specimen">
+
+          <div class="type-specimen__meta">
+            H2
+            <br />
+            Display Serif
+          </div>
+
+          <div class="sky-h2">
+            Uma experiência premium.
+          </div>
+
+        </div>
+
+
+        <div class="type-specimen">
+
+          <div class="type-specimen__meta">
+            H3
+            <br />
+            Display Serif
+          </div>
+
+          <div class="sky-h3">
+            Precisão em cada detalhe.
+          </div>
+
+        </div>
+
+
+        <div class="type-specimen">
+
+          <div class="type-specimen__meta">
+            Body
+            <br />
+            Montserrat
+            <br />
+            16px
+          </div>
+
+          <p
+            class="sky-body"
+            style="max-width:700px;margin:0"
+          >
+            O texto de interface utiliza uma tipografia
+            limpa e funcional para equilibrar o caráter
+            editorial dos títulos com excelente leitura
+            em diferentes tamanhos de tela.
+          </p>
+
+        </div>
+
+
+        <div class="type-specimen">
+
+          <div class="type-specimen__meta">
+            Eyebrow
+            <br />
+            Uppercase
+          </div>
+
+          <div class="sky-eyebrow">
+            Atendimento · Experiência · Qualidade
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         BUTTONS
+         ====================================================== -->
+
+    <section
+      id="buttons"
+      class="sky-section"
+    >
+
+      <div class="sky-container">
+
+        <header class="section-header">
+
+          <div class="sky-eyebrow">
+            03 / Actions
+          </div>
+
+          <h2 class="sky-h2">
+            Botões
+          </h2>
+
+          <p class="sky-body">
+            Botões de geometria precisa, contraste elevado
+            e microinterações discretas.
+          </p>
+
+        </header>
+
+
+        <div class="button-row">
+
+          <button class="sky-button sky-button--primary">
+            Agendar horário
+          </button>
+
+          <button class="sky-button sky-button--accent">
+            Conhecer serviços
+          </button>
+
+          <button class="sky-button sky-button--outline">
+            Saiba mais
+          </button>
+
+          <button
+            class="sky-button sky-button--outline"
+            disabled
+          >
+            Indisponível
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         SPACING
+         ====================================================== -->
+
+    <section class="sky-section sky-section--soft">
+
+      <div class="sky-container">
+
+        <header class="section-header">
+
+          <div class="sky-eyebrow">
+            04 / Foundation
+          </div>
+
+          <h2 class="sky-h2">
+            Espaçamento
+          </h2>
+
+        </header>
+
+
+        <div class="spacing-list">
+
+          <div class="spacing-item">
+            <span class="spacing-item__name">space-2</span>
+            <div class="spacing-item__line" style="width:8px"></div>
+            <span class="spacing-item__value">8px</span>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__name">space-4</span>
+            <div class="spacing-item__line" style="width:16px"></div>
+            <span class="spacing-item__value">16px</span>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__name">space-6</span>
+            <div class="spacing-item__line" style="width:24px"></div>
+            <span class="spacing-item__value">24px</span>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__name">space-8</span>
+            <div class="spacing-item__line" style="width:32px"></div>
+            <span class="spacing-item__value">32px</span>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__name">space-12</span>
+            <div class="spacing-item__line" style="width:48px"></div>
+            <span class="spacing-item__value">48px</span>
+          </div>
+
+          <div class="spacing-item">
+            <span class="spacing-item__name">space-16</span>
+            <div class="spacing-item__line" style="width:64px"></div>
+            <span class="spacing-item__value">64px</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         RADII
+         ====================================================== -->
+
+    <section class="sky-section">
+
+      <div class="sky-container">
+
+        <header class="section-header">
+
+          <div class="sky-eyebrow">
+            05 / Geometry
+          </div>
+
+          <h2 class="sky-h2">
+            Border Radius
+          </h2>
+
+          <p class="sky-body">
+            A linguagem visual prioriza cantos precisos e
+            evita cards excessivamente arredondados.
+          </p>
+
+        </header>
+
+
+        <div class="radius-grid">
+
+          <div class="radius-card">
+
+            <div
+              class="radius-card__shape"
+              style="border-radius:2px"
+            ></div>
+
+            <span>2px / xs</span>
+
+          </div>
+
+
+          <div class="radius-card">
+
+            <div
+              class="radius-card__shape"
+              style="border-radius:4px"
+            ></div>
+
+            <span>4px / sm</span>
+
+          </div>
+
+
+          <div class="radius-card">
+
+            <div
+              class="radius-card__shape"
+              style="border-radius:8px"
+            ></div>
+
+            <span>8px / md</span>
+
+          </div>
+
+
+          <div class="radius-card">
+
+            <div
+              class="radius-card__shape"
+              style="border-radius:12px"
+            ></div>
+
+            <span>12px / lg</span>
+
+          </div>
+
+
+          <div class="radius-card">
+
+            <div
+              class="radius-card__shape"
+              style="border-radius:999px"
+            ></div>
+
+            <span>999px / pill</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         GENERIC CARDS
+         ====================================================== -->
+
+    <section
+      id="components"
+      class="sky-section sky-section--soft"
+    >
+
+      <div class="sky-container">
+
+        <header class="section-header">
+
+          <div class="sky-eyebrow">
+            06 / Components
+          </div>
+
+          <h2 class="sky-h2">
+            Cards
+          </h2>
+
+        </header>
+
+
+        <div class="sky-grid sky-grid--3">
+
+          <article class="sky-card demo-card">
+
+            <div class="demo-card__number">
+              01
+            </div>
+
+            <div>
+
+              <h3 class="sky-h4">
+                Experiência
+              </h3>
+
+              <p class="sky-body-muted">
+                Hierarquia clara, atmosfera sofisticada
+                e pouca interferência visual.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <article class="sky-card demo-card">
+
+            <div class="demo-card__number">
+              02
+            </div>
+
+            <div>
+
+              <h3 class="sky-h4">
+                Precisão
+              </h3>
+
+              <p class="sky-body-muted">
+                Componentes consistentes construídos sobre
+                tokens reutilizáveis.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <article class="sky-card demo-card">
+
+            <div class="demo-card__number">
+              03
+            </div>
+
+            <div>
+
+              <h3 class="sky-h4">
+                Sofisticação
+              </h3>
+
+              <p class="sky-body-muted">
+                Contraste, tipografia editorial e
+                microinterações sutis.
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         SERVICES
+         ====================================================== -->
+
+    <section class="sky-section">
+
+      <div class="sky-container">
+
+        <header class="section-header">
+
+          <div class="sky-eyebrow">
+            07 / Service Component
+          </div>
+
+          <h2 class="sky-h2">
+            Serviços
+          </h2>
+
+          <p class="sky-body">
+            Lista editorial como alternativa a uma grade
+            convencional de cards.
+          </p>
+
+        </header>
+
+
+        <div>
+
+          <article class="sky-service">
+
+            <div>
+
+              <h3 class="sky-service__name">
+                Corte
+              </h3>
+
+              <p class="sky-service__description">
+                Atendimento personalizado com acabamento
+                preciso e finalização profissional.
+              </p>
+
+            </div>
+
+            <div class="sky-service__price">
+              R$ 70
+            </div>
+
+          </article>
+
+
+          <article class="sky-service">
+
+            <div>
+
+              <h3 class="sky-service__name">
+                Barba
+              </h3>
+
+              <p class="sky-service__description">
+                Modelagem, alinhamento e acabamento
+                completo.
+              </p>
+
+            </div>
+
+            <div class="sky-service__price">
+              R$ 55
+            </div>
+
+          </article>
+
+
+          <article class="sky-service">
+
+            <div>
+
+              <h3 class="sky-service__name">
+                Corte + Barba
+              </h3>
+
+              <p class="sky-service__description">
+                Experiência completa combinando corte,
+                barba e finalização.
+              </p>
+
+            </div>
+
+            <div class="sky-service__price">
+              R$ 110
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         PROFESSIONALS
+         ====================================================== -->
+
+    <section class="sky-section sky-section--soft">
+
+      <div class="sky-container">
+
+        <header class="section-header">
+
+          <div class="sky-eyebrow">
+            08 / Professional Component
+          </div>
+
+          <h2 class="sky-h2">
+            Profissionais
+          </h2>
+
+        </header>
+
+
+        <div class="sky-grid sky-grid--3">
+
+          <article class="sky-professional">
+
+            <div class="sky-professional__media">
+
+              <div class="portrait-placeholder">
+                01
+              </div>
+
+            </div>
+
+            <div class="sky-professional__content">
+
+              <h3 class="sky-professional__name">
+                Rafael
+              </h3>
+
+              <p class="sky-body-muted">
+                Barber · Hair Design
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <article class="sky-professional">
+
+            <div class="sky-professional__media">
+
+              <div class="portrait-placeholder">
+                02
+              </div>
+
+            </div>
+
+            <div class="sky-professional__content">
+
+              <h3 class="sky-professional__name">
+                Gabriel
+              </h3>
+
+              <p class="sky-body-muted">
+                Barber · Beard Specialist
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <article class="sky-professional">
+
+            <div class="sky-professional__media">
+
+              <div class="portrait-placeholder">
+                03
+              </div>
+
+            </div>
+
+            <div class="sky-professional__content">
+
+              <h3 class="sky-professional__name">
+                Lucas
+              </h3>
+
+              <p class="sky-body-muted">
+                Barber · Style Specialist
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         REVIEWS
+         ====================================================== -->
+
+    <section class="sky-section">
+
+      <div class="sky-container">
+
+        <header class="section-header">
+
+          <div class="sky-eyebrow">
+            09 / Social Proof
+          </div>
+
+          <h2 class="sky-h2">
+            Avaliações
+          </h2>
+
+        </header>
+
+
+        <div class="sky-grid sky-grid--3">
+
+          <article class="sky-review">
+
+            <div class="sky-review__stars">
+              ★★★★★
+            </div>
+
+            <blockquote class="sky-review__quote">
+              “Atendimento impecável e uma experiência
+              realmente diferenciada.”
+            </blockquote>
+
+            <div class="sky-review__author">
+              André Martins
+            </div>
+
+          </article>
+
+
+          <article class="sky-review">
+
+            <div class="sky-review__stars">
+              ★★★★★
+            </div>
+
+            <blockquote class="sky-review__quote">
+              “Ambiente sofisticado, atendimento
+              excelente e resultado impecável.”
+            </blockquote>
+
+            <div class="sky-review__author">
+              Pedro Alves
+            </div>
+
+          </article>
+
+
+          <article class="sky-review">
+
+            <div class="sky-review__stars">
+              ★★★★★
+            </div>
+
+            <blockquote class="sky-review__quote">
+              “A atenção aos detalhes muda completamente
+              a experiência.”
+            </blockquote>
+
+            <div class="sky-review__author">
+              Ricardo Lima
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         FORMS
+         ====================================================== -->
+
+    <section
+      id="forms"
+      class="sky-section sky-section--soft"
+    >
+
+      <div class="sky-container">
+
+        <header class="section-header">
+
+          <div class="sky-eyebrow">
+            10 / Forms
+          </div>
+
+          <h2 class="sky-h2">
+            Formulários
+          </h2>
+
+        </header>
+
+
+        <div class="form-demo">
+
+          <div class="form-grid">
+
+            <div class="sky-field">
+
+              <label
+                class="sky-label"
+                for="name"
+              >
+                Nome
+              </label>
+
+              <input
+                id="name"
+                class="sky-input"
+                type="text"
+                placeholder="Seu nome"
+              />
+
+            </div>
+
+
+            <div class="sky-field">
+
+              <label
+                class="sky-label"
+                for="phone"
+              >
+                Telefone
+              </label>
+
+              <input
+                id="phone"
+                class="sky-input"
+                type="tel"
+                placeholder="(00) 00000-0000"
+              />
+
+            </div>
+
+
+            <div class="sky-field sky-field--full">
+
+              <label
+                class="sky-label"
+                for="service"
+              >
+                Serviço
+              </label>
+
+              <select
+                id="service"
+                class="sky-select"
+              >
+
+                <option>
+                  Selecione um serviço
+                </option>
+
+                <option>
+                  Corte
+                </option>
+
+                <option>
+                  Barba
+                </option>
+
+                <option>
+                  Corte + Barba
+                </option>
+
+              </select>
+
+            </div>
+
+
+            <div class="sky-field sky-field--full">
+
+              <label
+                class="sky-label"
+                for="message"
+              >
+                Observações
+              </label>
+
+              <textarea
+                id="message"
+                class="sky-textarea"
+                placeholder="Digite sua mensagem"
+              ></textarea>
+
+            </div>
+
+
+            <div class="sky-field sky-field--full">
+
+              <button class="sky-button sky-button--accent">
+                Continuar
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         STATES
+         ====================================================== -->
+
+    <section class="sky-section">
+
+      <div class="sky-container">
+
+        <header class="section-header">
+
+          <div class="sky-eyebrow">
+            11 / Feedback
+          </div>
+
+          <h2 class="sky-h2">
+            Estados
+          </h2>
+
+        </header>
+
+
+        <div class="state-grid">
+
+          <div class="sky-empty-state">
+
+            <div>
+
+              <strong style="color:#fff">
+                Nenhum resultado
+              </strong>
+
+              <br />
+
+              Ainda não existem itens para exibir.
+
+            </div>
+
+          </div>
+
+
+          <div class="sky-error-state">
+
+            <strong>
+              Não foi possível concluir.
+            </strong>
+
+            <p>
+              Revise os dados informados e tente
+              novamente.
+            </p>
+
+          </div>
+
+
+          <div class="sky-success-state">
+
+            <strong>
+              Agendamento confirmado.
+            </strong>
+
+            <p>
+              Todas as informações foram registradas
+              com sucesso.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================
+         LOADING
+         ====================================================== -->
+
+    <section class="sky-section sky-section--soft">
+
+      <div class="sky-container">
+
+        <header class="section-header">
+
+          <div class="sky-eyebrow">
+            12 / Loading
+          </div>
+
+          <h2 class="sky-h2">
+            Skeleton
+          </h2>
+
+        </header>
+
+
+        <div
+          class="skeleton-demo"
+          style="max-width:620px"
+        >
+
+          <div
+            class="
+              sky-skeleton
+              skeleton-demo__title
+            "
+          ></div>
+
+          <div
+            class="
+              sky-skeleton
+              skeleton-demo__text
+            "
+          ></div>
+
+          <div
+            class="
+              sky-skeleton
+              skeleton-demo__text
+            "
+          ></div>
+
+          <div
+            class="
+              sky-skeleton
+              skeleton-demo__text
+              skeleton-demo__text--short
+            "
+          ></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+  </main>
+
+
+  <!-- ========================================================
+       FOOTER
+       ======================================================== -->
+
+  <footer class="docs-footer">
+
+    <div class="sky-container--wide docs-footer__inner">
+
+      <div>
+
+        <div class="sky-eyebrow">
+          Visual Foundation
+        </div>
+
+        <h2 class="docs-footer__title">
+          SKY Design System
+        </h2>
+
+      </div>
+
+      <div class="docs-footer__meta">
+        Code-first reference · v1.0
+      </div>
+
+    </div>
+
+  </footer>
+
+
+</body>
+</html>
