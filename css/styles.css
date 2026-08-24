@@ -710,6 +710,18 @@ p {
   background: var(--color-surface);
 }
 
+.gallery-team {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+}
+
+.gallery-team img {
+  min-height: 0;
+  object-position: center top;
+}
+
 .gallery-item--large {
   grid-row: span 2;
 }
