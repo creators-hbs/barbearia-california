@@ -6,13 +6,11 @@
   <title>Barbearia Califórnia | Corte, barba e experiência premium</title>
   <meta
     name="description"
-    content="Site institucional da Barbearia Califórnia. Experiência masculina premium para corte, barba e cuidado pessoal. Conteúdo de contato a definir."
+    content="Barbearia Califórnia: corte, barba e cuidado masculino nas unidades São Caetano do Sul e Vila Alpina, São Paulo."
   />
-  <link rel="canonical" href="[URL CANÔNICA A DEFINIR]" />
   <meta property="og:title" content="Barbearia Califórnia" />
   <meta property="og:description" content="Tradição no corte. Personalidade no estilo." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="[URL OFICIAL A DEFINIR]" />
   <meta property="og:image" content="assets/images/barbearia-california-hero-temporaria.jpg" />
   <meta name="theme-color" content="#050505" />
   <link rel="icon" href="logo_barbeariacalifornia_preta.png" />
@@ -26,29 +24,65 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "BarberShop",
-      "name": "Barbearia Califórnia",
-      "image": "[IMAGEM OFICIAL A DEFINIR]",
-      "url": "[URL OFICIAL A DEFINIR]",
-      "telephone": "[TELEFONE A DEFINIR]",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "[ENDEREÇO A DEFINIR]",
-        "addressLocality": "[CIDADE A DEFINIR]",
-        "addressRegion": "[UF A DEFINIR]",
-        "postalCode": "[CEP A DEFINIR]",
-        "addressCountry": "BR"
-      },
-      "openingHoursSpecification": [
+      "@graph": [
         {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": "[DIAS A DEFINIR]",
-          "opens": "[ABERTURA A DEFINIR]",
-          "closes": "[FECHAMENTO A DEFINIR]"
+          "@type": "BarberShop",
+          "@id": "#barbearia-california-sao-caetano",
+          "name": "Barbearia Califórnia - São Caetano do Sul",
+          "image": "assets/images/barbearia-california-hero-temporaria.jpg",
+          "telephone": "+5511994102985",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Rua Heloísa Pamplona, 390, Fundação",
+            "addressLocality": "São Caetano do Sul",
+            "addressRegion": "SP",
+            "addressCountry": "BR"
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+              "opens": "09:00",
+              "closes": "21:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "Saturday",
+              "opens": "08:00",
+              "closes": "18:00"
+            }
+          ],
+          "sameAs": "https://www.instagram.com/abarbeariacalifornia/"
+        },
+        {
+          "@type": "BarberShop",
+          "@id": "#barbearia-california-vila-alpina",
+          "name": "Barbearia Califórnia - Vila Alpina",
+          "image": "assets/images/barbearia-california-hero-temporaria.jpg",
+          "telephone": "+5511992273670",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Rua Tapaji, 11, Vila Alpina",
+            "addressLocality": "São Paulo",
+            "addressRegion": "SP",
+            "addressCountry": "BR"
+          },
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+              "opens": "09:00",
+              "closes": "21:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "Saturday",
+              "opens": "08:00",
+              "closes": "18:00"
+            }
+          ],
+          "sameAs": "https://www.instagram.com/abarbeariacalifornia/"
         }
-      ],
-      "sameAs": [
-        "[INSTAGRAM A DEFINIR]"
       ]
     }
   </script>
@@ -135,7 +169,7 @@
       </div>
       <div class="hero__meta" aria-hidden="true">
         <span>Premium grooming</span>
-        <span>Localização a definir</span>
+        <span>São Caetano do Sul · Vila Alpina</span>
       </div>
     </section>
 
@@ -149,10 +183,6 @@
           <p>
             A Barbearia Califórnia combina técnica, cuidado e personalidade em uma experiência
             preparada para homens que valorizam presença, acabamento e tempo bem vivido.
-          </p>
-          <p>
-            Esta apresentação institucional utiliza texto provisório e fotografias de simulação
-            para orientar a direção visual da marca até a entrada do conteúdo oficial.
           </p>
         </div>
       </div>
@@ -171,17 +201,16 @@
           />
         </figure>
         <div class="brand-position__panel reveal">
-          <p class="eyebrow">Posicionamento</p>
-          <h2>Entre o ritual clássico e a precisão contemporânea.</h2>
+          <p class="eyebrow">Tradição no ritual</p>
+          <h2>Precisão em cada detalhe.</h2>
           <p>
-            A proposta visual privilegia contraste, silêncio, textura e presença. Nada aqui tenta
-            explicar demais: a experiência é sugerida pelo ritmo, pela luz e pela atenção ao
-            acabamento.
+            Mais do que um corte, entregamos uma experiência. Técnica, atenção aos detalhes e um
+            atendimento que respeita o seu estilo — do primeiro contato ao acabamento final.
           </p>
           <dl class="metrics" aria-label="Valores de experiência">
             <div>
               <dt>01</dt>
-              <dd>Atendimento atento</dd>
+              <dd>Atendimento personalizado</dd>
             </div>
             <div>
               <dt>02</dt>
@@ -201,74 +230,140 @@
         <div class="section-heading reveal">
           <p class="eyebrow">Serviços</p>
           <h2 id="services-title">Um menu direto, técnico e sem excesso.</h2>
-          <p>
-            Valores abaixo são placeholders de interface. Durações também devem ser confirmadas
-            antes da publicação comercial.
-          </p>
         </div>
 
         <div class="service-list">
           <article class="service-item reveal">
             <div>
-              <h3>Corte Masculino</h3>
-              <p>Consultoria de estilo, execução precisa e finalização alinhada ao dia a dia.</p>
+              <h3>Alisante</h3>
             </div>
-            <span>45 min</span>
-            <strong>R$ --,--</strong>
+            <strong>R$ 30,00</strong>
             <a href="#agendamento">Agendar</a>
           </article>
           <article class="service-item reveal">
             <div>
-              <h3>Barba</h3>
-              <p>Modelagem, toalha quente e acabamento para definição limpa e natural.</p>
+              <h3>Barba Completa</h3>
             </div>
-            <span>35 min</span>
-            <strong>R$ --,--</strong>
+            <strong>R$ 45,00</strong>
             <a href="#agendamento">Agendar</a>
           </article>
           <article class="service-item reveal">
             <div>
-              <h3>Corte + Barba</h3>
-              <p>Experiência completa para cabelo e barba em uma sessão única.</p>
+              <h3>Barboterapia</h3>
             </div>
-            <span>75 min</span>
-            <strong>R$ --,--</strong>
+            <strong>R$ 60,00</strong>
             <a href="#agendamento">Agendar</a>
           </article>
           <article class="service-item reveal">
             <div>
-              <h3>Acabamento</h3>
-              <p>Contornos, nuca e ajustes rápidos para manter o visual em ordem.</p>
+              <h3>Bigode</h3>
             </div>
-            <span>20 min</span>
-            <strong>R$ --,--</strong>
+            <strong>R$ 15,00</strong>
             <a href="#agendamento">Agendar</a>
           </article>
           <article class="service-item reveal">
             <div>
-              <h3>Corte Infantil</h3>
-              <p>Atendimento cuidadoso com ritmo adequado para crianças.</p>
+              <h3>Corte + Barba + Sobrancelha</h3>
             </div>
-            <span>40 min</span>
-            <strong>R$ --,--</strong>
+            <strong>R$ 90,00</strong>
             <a href="#agendamento">Agendar</a>
           </article>
           <article class="service-item reveal">
             <div>
-              <h3>Pigmentação</h3>
-              <p>Reforço visual de barba ou cabelo com acabamento discreto.</p>
+              <h3>Corte + Barboterapia</h3>
             </div>
-            <span>A definir</span>
-            <strong>R$ --,--</strong>
+            <strong>R$ 90,00</strong>
             <a href="#agendamento">Agendar</a>
           </article>
           <article class="service-item reveal">
             <div>
-              <h3>Tratamento Capilar</h3>
-              <p>Higienização, cuidado e finalização com produtos selecionados.</p>
+              <h3>Corte + Barboterapia + Sobrancelha</h3>
             </div>
-            <span>A definir</span>
-            <strong>R$ --,--</strong>
+            <strong>R$ 100,00</strong>
+            <a href="#agendamento">Agendar</a>
+          </article>
+          <article class="service-item reveal">
+            <div>
+              <h3>Corte + Hidratação</h3>
+            </div>
+            <strong>R$ 65,00</strong>
+            <a href="#agendamento">Agendar</a>
+          </article>
+          <article class="service-item reveal">
+            <div>
+              <h3>Corte + Sobrancelha + Bigode</h3>
+            </div>
+            <strong>R$ 65,00</strong>
+            <a href="#agendamento">Agendar</a>
+          </article>
+          <article class="service-item reveal">
+            <div>
+              <h3>Corte de Cabelo</h3>
+            </div>
+            <strong>R$ 45,00</strong>
+            <a href="#agendamento">Agendar</a>
+          </article>
+          <article class="service-item reveal">
+            <div>
+              <h3>Corte e Barba</h3>
+            </div>
+            <strong>R$ 80,00</strong>
+            <a href="#agendamento">Agendar</a>
+          </article>
+          <article class="service-item reveal">
+            <div>
+              <h3>Corte e Sobrancelha</h3>
+            </div>
+            <strong>R$ 55,00</strong>
+            <a href="#agendamento">Agendar</a>
+          </article>
+          <article class="service-item reveal">
+            <div>
+              <h3>Hidratação</h3>
+            </div>
+            <strong>R$ 25,00</strong>
+            <a href="#agendamento">Agendar</a>
+          </article>
+          <article class="service-item reveal">
+            <div>
+              <h3>Luzes</h3>
+            </div>
+            <strong>R$ 80,00</strong>
+            <a href="#agendamento">Agendar</a>
+          </article>
+          <article class="service-item reveal">
+            <div>
+              <h3>Pezinho/Acabamento</h3>
+            </div>
+            <strong>R$ 15,00</strong>
+            <a href="#agendamento">Agendar</a>
+          </article>
+          <article class="service-item reveal">
+            <div>
+              <h3>Platinado</h3>
+            </div>
+            <strong>R$ 120,00</strong>
+            <a href="#agendamento">Agendar</a>
+          </article>
+          <article class="service-item reveal">
+            <div>
+              <h3>Progressiva</h3>
+            </div>
+            <strong>R$ 80,00</strong>
+            <a href="#agendamento">Agendar</a>
+          </article>
+          <article class="service-item reveal">
+            <div>
+              <h3>Sobrancelha</h3>
+            </div>
+            <strong>R$ 15,00</strong>
+            <a href="#agendamento">Agendar</a>
+          </article>
+          <article class="service-item reveal">
+            <div>
+              <h3>Tintura Preta</h3>
+            </div>
+            <strong>R$ 30,00</strong>
             <a href="#agendamento">Agendar</a>
           </article>
         </div>
@@ -318,11 +413,7 @@
             </div>
           </article>
           <article class="experience-row reveal">
-            <span>06</span>
-            <div>
-              <h3>Técnica e precisão</h3>
-              <p>Acabamento limpo, simetria e atenção aos pequenos ajustes.</p>
-            </div>
+           
           </article>
         </div>
       </div>
@@ -354,43 +445,40 @@
     </section>
 
     <section class="section professionals" id="profissionais" aria-labelledby="professionals-title">
-      <div class="container professionals__grid">
+      <div class="container">
         <div class="section-heading reveal">
           <p class="eyebrow">Profissionais</p>
-          <h2 id="professionals-title">Equipe apresentada apenas para prototipação.</h2>
+          <h2 id="professionals-title">Equipe Barbearia Califórnia São Caetano do Sul.</h2>
           <p>
-            Os nomes e perfis abaixo são fictícios e existem somente para validar layout,
-            hierarquia e experiência visual.
+            Conheça os profissionais da unidade São Caetano do Sul.
           </p>
         </div>
-        <figure class="image-frame reveal">
-          <!-- CONTEÚDO FICTÍCIO PARA SIMULAÇÃO - substituir pela equipe real. -->
-          <img
-            src="assets/images/barbearia-california-profissionais-temporaria.jpg"
-            alt="Retrato fictício de profissionais para simulação visual"
-            width="1456"
-            height="1088"
-            loading="lazy"
-          />
-        </figure>
       </div>
 
       <div class="container barber-list">
-        <!-- CONTEÚDO FICTÍCIO PARA SIMULAÇÃO - substituir pela equipe real. -->
         <article class="barber-card reveal">
           <span>01</span>
-          <h3>Lucas Almeida</h3>
-          <p>Barber · Hair Design</p>
+          <img src="Gabriel_Lima.jpg" alt="Gabriel Lima, barbeiro profissional da unidade São Caetano do Sul" loading="lazy" />
+          <h3>Gabriel Lima</h3>
+          <p>Barbeiro profissional com mais de 2 anos de experiência - Unidade São Caetano do Sul.</p>
         </article>
         <article class="barber-card reveal">
           <span>02</span>
-          <h3>Rafael Martins</h3>
-          <p>Barber · Beard Specialist</p>
+          <img src="Kauã_Victor.jpg" alt="Kauã Victor, barbeiro profissional da unidade São Caetano do Sul" loading="lazy" />
+          <h3>Kauã Victor</h3>
+          <p>Barbeiro profissional com mais de 6 anos na área - Unidade São Caetano do Sul.</p>
         </article>
         <article class="barber-card reveal">
           <span>03</span>
-          <h3>Gabriel Costa</h3>
-          <p>Barber · Style Specialist</p>
+          <img src="Dri_.jpg" alt="Dri, recepcionista da unidade São Caetano do Sul" loading="lazy" />
+          <h3>Dri</h3>
+          <p>Recepcionista - Unidade São Caetano do Sul.</p>
+        </article>
+        <article class="barber-card reveal">
+          <span>04</span>
+          <img src="Leon_.jpg" alt="Leon, barbeiro profissional da unidade São Caetano do Sul" loading="lazy" />
+          <h3>Leon</h3>
+          <p>Barbeiro profissional com mais de 2 anos na área - Unidade São Caetano do Sul.</p>
         </article>
       </div>
     </section>
@@ -427,8 +515,8 @@
       <div class="container final-cta__content reveal">
         <p class="eyebrow">Agendamento</p>
         <h2 id="cta-title">Seu próximo corte começa aqui.</h2>
-        <p>O link final de agendamento deve ser conectado ao WhatsApp, agenda ou plataforma oficial do cliente.</p>
-        <a class="button button--primary" href="#contato">Preparar agendamento</a>
+        <p>Escolha sua unidade e fale com a equipe da Barbearia Califórnia para agendar seu horário.</p>
+        <a class="button button--primary" href="#contato">Ver contatos</a>
       </div>
     </section>
 
@@ -436,38 +524,42 @@
       <div class="container contact__grid">
         <div class="contact__info reveal">
           <p class="eyebrow">Contato e localização</p>
-          <h2 id="contact-title">Estrutura pronta para os dados oficiais.</h2>
+          <h2 id="contact-title">Duas unidades para receber você.</h2>
           <p>
-            Nenhum endereço, telefone, WhatsApp, horário ou rede social oficial foi inventado.
-            Substitua os placeholders abaixo quando o cliente enviar as informações.
+            Atendimento em São Caetano do Sul e Vila Alpina, com agendamento direto pelos
+            telefones oficiais da Barbearia Califórnia.
           </p>
         </div>
         <div class="contact-panel reveal">
           <dl>
             <div>
-              <dt>Endereço</dt>
-              <dd>[ENDEREÇO A DEFINIR]</dd>
+              <dt>Unidade São Caetano</dt>
+              <dd>Rua Heloísa Pamplona, 390, Fundação, São Caetano do Sul</dd>
             </div>
             <div>
-              <dt>WhatsApp</dt>
-              <dd>[WHATSAPP A DEFINIR]</dd>
+              <dt>Tel SCS</dt>
+              <dd><a href="https://wa.me/5511994102985" target="_blank" rel="noopener">11 99410-2985</a></dd>
             </div>
             <div>
-              <dt>Telefone</dt>
-              <dd>[TELEFONE A DEFINIR]</dd>
+              <dt>Unidade São Paulo</dt>
+              <dd>Rua Tapaji, 11, Vila Alpina, São Paulo</dd>
+            </div>
+            <div>
+              <dt>Tel SP</dt>
+              <dd><a href="https://wa.me/5511992273670" target="_blank" rel="noopener">11 99227-3670</a></dd>
             </div>
             <div>
               <dt>Instagram</dt>
-              <dd>[INSTAGRAM A DEFINIR]</dd>
+              <dd><a href="https://www.instagram.com/abarbeariacalifornia/" target="_blank" rel="noopener">@abarbeariacalifornia</a></dd>
             </div>
             <div>
               <dt>Horário</dt>
-              <dd>[HORÁRIO DE FUNCIONAMENTO A DEFINIR]</dd>
+              <dd>Terça a sexta das 9h às 21h. Sábado das 8h às 18h.</dd>
             </div>
           </dl>
-          <div class="map-placeholder" role="img" aria-label="Mapa a definir">
-            <span>Mapa a definir</span>
-            <small>Inserir iframe ou link de rota oficial</small>
+          <div class="map-placeholder" role="img" aria-label="Unidades da Barbearia Califórnia">
+            <span>São Caetano do Sul + Vila Alpina</span>
+            <small>Escolha a unidade mais próxima e agende pelo telefone correspondente.</small>
           </div>
         </div>
       </div>
@@ -478,28 +570,24 @@
         <div class="faq__intro reveal">
           <p class="eyebrow">FAQ</p>
           <h2 id="faq-title">Perguntas frequentes</h2>
-          <p>Respostas provisórias para orientar a interface. Ajustar conforme a operação real.</p>
+          <p>Informações rápidas para orientar seu atendimento e agendamento.</p>
         </div>
         <div class="faq-list reveal">
           <details>
             <summary>Preciso agendar com antecedência?</summary>
-            <p>Recomendamos agendamento para garantir disponibilidade. Política oficial a definir.</p>
+            <p>Recomendamos agendamento para garantir disponibilidade.</p>
           </details>
           <details>
-            <summary>Vocês atendem sem horário marcado?</summary>
-            <p>Atendimentos por encaixe podem depender da agenda do dia. Informação oficial a definir.</p>
-          </details>
-          <details>
-            <summary>Quais formas de pagamento são aceitas?</summary>
-            <p>Formas de pagamento ainda precisam ser confirmadas pelo cliente.</p>
+            <summary>Formas de pagamento?</summary>
+            <p>Débito, crédito, dinheiro e pix.</p>
           </details>
           <details>
             <summary>Posso escolher o profissional?</summary>
-            <p>A estrutura do site está preparada para escolha de profissional, caso a operação permita.</p>
+            <p>Sim, dá para escolher antes de agendar.</p>
           </details>
           <details>
             <summary>Existe atendimento infantil?</summary>
-            <p>Serviço incluído como simulação. Confirmar disponibilidade, idade e condições com o cliente.</p>
+            <p>Sim, atendimento infantil normal.</p>
           </details>
         </div>
       </div>
@@ -516,7 +604,7 @@
           width="1080"
           height="1080"
         />
-        <p>Experiência masculina premium. Conteúdo institucional em prototipação.</p>
+        <p>Experiência masculina premium em São Caetano do Sul e Vila Alpina.</p>
       </div>
       <nav aria-label="Navegação do rodapé">
         <a href="#inicio">Início</a>
@@ -526,15 +614,16 @@
         <a href="#contato">Contato</a>
       </nav>
       <div class="site-footer__contact">
-        <span>[WHATSAPP A DEFINIR]</span>
-        <span>[INSTAGRAM A DEFINIR]</span>
-        <span>[ENDEREÇO A DEFINIR]</span>
+        <span>SCS: 11 99410-2985</span>
+        <span>SP: 11 99227-3670</span>
+        <a href="https://www.instagram.com/abarbeariacalifornia/" target="_blank" rel="noopener">@abarbeariacalifornia</a>
+        <span>São Caetano do Sul e Vila Alpina</span>
         <a class="button button--ghost" href="#agendamento">Agendar horário</a>
       </div>
     </div>
     <div class="container site-footer__bottom">
       <small>© 2026 Barbearia Califórnia. Todos os direitos reservados.</small>
-      <small>Site institucional one page · dados comerciais pendentes</small>
+      <small>Site institucional one page · São Caetano do Sul · Vila Alpina SP</small>
     </div>
   </footer>
 
